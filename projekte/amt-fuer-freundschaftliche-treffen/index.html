@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amt für rein freundschaftliche Treffen</title>
+<style>
+:root{--bg:#ffe9ef;--bg2:#ffd3e0;--paper:#fffafb;--ink:#4a1230;--mute:#9a5a75;--line:#f5b8cb;--stamp:#d81b60;--acc:#e63e6d;--accfg:#fff;--sel:#ffe0ea;--gold:#c9973a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a0f1e;--bg2:#3b1229;--paper:#3a1628;--ink:#ffe6ee;--mute:#e0a3bb;--line:#6b2b4a;--stamp:#ff7aa5;--acc:#ff5c8a;--accfg:#2a0f1e;--sel:#5a1f3d;--gold:#f0c266}}
+:root[data-theme="dark"]{--bg:#2a0f1e;--bg2:#3b1229;--paper:#3a1628;--ink:#ffe6ee;--mute:#e0a3bb;--line:#6b2b4a;--stamp:#ff7aa5;--acc:#ff5c8a;--accfg:#2a0f1e;--sel:#5a1f3d;--gold:#f0c266}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);background-image:radial-gradient(circle at 15% 0,var(--bg2),transparent 45%),radial-gradient(circle at 90% 100%,var(--bg2),transparent 40%);background-attachment:fixed;min-height:100vh}
+main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:22px 16px 56px}
+h1,h2,.serif{font-family:"Snell Roundhand","Segoe Script","Brush Script MT","Apple Chancery",Georgia,serif;font-weight:700}
+header{position:relative;text-align:center;padding:10px 0 26px;margin-bottom:22px}
+header:after{content:"♥ ♥ ♥";display:block;color:var(--acc);letter-spacing:.5em;margin-top:14px;font-size:14px}
+h1{font-size:clamp(34px,9vw,50px);line-height:1.12;margin:0 auto 10px;max-width:11em;color:var(--stamp)}
+header p{margin:0 auto;color:var(--mute);max-width:30em;font-style:italic;font-family:Georgia,serif}
+.stamp{display:inline-block;transform:rotate(-4deg);border:2px dashed var(--stamp);color:var(--stamp);padding:5px 14px;font:700 14px Georgia,serif;letter-spacing:.06em;border-radius:999px;margin-bottom:14px;background:var(--paper)}
+.stamp:before,.stamp:after{content:"♥";margin:0 8px}
+section{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:20px;margin-bottom:18px;box-shadow:0 6px 0 var(--line),0 14px 28px rgba(216,27,96,.10)}
+h2{font-size:26px;margin:0 0 2px;color:var(--stamp)}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px;font-style:italic}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.opt{font:inherit;color:inherit;text-align:left;background:transparent;border:2px solid var(--line);border-radius:16px;padding:11px 14px;cursor:pointer;min-height:44px;transition:transform .15s,background .15s}
+.opt:hover{border-color:var(--acc);transform:translateY(-2px)}
+.opt[aria-pressed="true"]{background:var(--acc);color:var(--accfg);border-color:var(--acc);position:relative}
+.opt[aria-pressed="true"]:after{content:"♥";position:absolute;right:10px;top:8px;font-size:13px}
+.opt[aria-pressed="true"] small{color:var(--accfg);opacity:.85}
+.opt small{display:block;color:var(--mute);font-size:12.5px;line-height:1.3;margin-top:2px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer}
+.chk input{margin-top:5px;width:20px;height:20px;accent-color:var(--acc);flex:none}
+.meter{height:16px;border:2px solid var(--acc);border-radius:999px;overflow:hidden;margin:10px 0;background:var(--sel)}
+.meter i{display:block;height:100%;width:4%;background:linear-gradient(90deg,#ff9ab8,var(--acc),var(--stamp));border-radius:999px;transition:width .5s}
+.verdict{font-family:Georgia,serif;font-style:italic;font-size:18px;margin:0;text-align:center}
+.btn{font:inherit;font-weight:700;background:var(--acc);color:var(--accfg);border:0;border-radius:999px;padding:13px 26px;cursor:pointer;min-height:46px;text-decoration:none;display:inline-block;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .15s}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--stamp);border:2px solid var(--acc);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+#go:not(:disabled):before{content:"♥ "}
+#result{display:none;border:2px dashed var(--acc);position:relative}
+#result:before{content:"💌";position:absolute;right:16px;top:12px;font-size:26px}
+#result.on{display:block}
+.doc{white-space:pre-wrap;font:15px/1.65 Georgia,serif;background:var(--bg);border:2px dotted var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.small{font-size:12.5px;color:var(--mute);margin-top:18px;text-align:center;font-style:italic}
+.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fx span{position:absolute;bottom:-40px;color:var(--acc);opacity:.22;animation:up linear infinite}
+.fx.burst{z-index:5}
+.fx.burst span{opacity:.9;animation:pop 1.6s ease-out forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg)}}
+@keyframes pop{to{transform:translate(var(--dx),-70vh) scale(1.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.fx{display:none}}
+</style>
+</head>
+<body>
+<div class="fx" id="fx" aria-hidden="true"></div>
+<div class="fx burst" id="burst" aria-hidden="true"></div>
+<main>
+<header>
+  <div class="stamp">RAUM FÜR FREUNDSCHAFT</div><br>
+  <h1>Amt für rein freundschaftliche Treffen</h1>
+  <p>Zwei Freunde, ein Termin, null Hintergedanken. Bitte alle Felder gewissenhaft ausfüllen.</p>
+</header>
+
+<section>
+  <h2>Was unternehmen wir?</h2>
+  <p class="hint">Wähle die Aktivität, die zwei Freunde ganz normal machen würden.</p>
+  <div class="opts" data-k="act">
+    <button class="opt" data-v="Kaffee und Kuchen" data-p="0">Kaffee und Kuchen<small>Klassiker unter Freunden</small></button>
+    <button class="opt" data-v="Spaziergang" data-p="1">Spaziergang<small>Frische Luft, sehr gesund</small></button>
+    <button class="opt" data-v="gemeinsames Essen" data-p="2">Essen gehen<small>Man muss ja was essen</small></button>
+    <button class="opt" data-v="Kinoabend" data-p="2">Kino<small>Dunkel, aber nur wegen dem Film</small></button>
+    <button class="opt" data-v="gemeinsames Kochen" data-p="3">Zusammen kochen<small>Reine Effizienz</small></button>
+    <button class="opt" data-v="Sonnenuntergang anschauen" data-p="4">Sonnenuntergang<small>Astronomisches Interesse</small></button>
+    <button class="opt" data-v="Überraschungsprogramm" data-p="2">Überraschung<small>Ich kümmere mich</small></button>
+  </div>
+</section>
+
+<section>
+  <h2>Wann passt es?</h2>
+  <p class="hint">Tag und Uhrzeit, rein organisatorisch.</p>
+  <div class="opts" data-k="day" style="margin-bottom:10px">
+    <button class="opt" data-v="Freitag" data-p="1">Freitag</button>
+    <button class="opt" data-v="Samstag" data-p="1">Samstag</button>
+    <button class="opt" data-v="Sonntag" data-p="0">Sonntag</button>
+    <button class="opt" data-v="unter der Woche" data-p="0">Unter der Woche</button>
+  </div>
+  <div class="opts" data-k="time">
+    <button class="opt" data-v="nachmittags" data-p="0">Nachmittags<small>Tageslicht, unverdächtig</small></button>
+    <button class="opt" data-v="am frühen Abend" data-p="1">Früher Abend</button>
+    <button class="opt" data-v="spät abends" data-p="3">Spät abends<small>Man verliert die Zeit</small></button>
+  </div>
+</section>
+
+<section>
+  <h2>Rahmenbedingungen</h2>
+  <p class="hint">Alles Zutreffende ankreuzen.</p>
+  <label class="chk"><input type="checkbox" data-p="2" data-v="Kerzen (Zufall, Stimmung ist Nebensache)"><span>Kerzenlicht<br><small style="color:var(--mute)">Ist halt gemütlicher</small></span></label>
+  <label class="chk"><input type="checkbox" data-p="2" data-v="zufällig etwas schickere Kleidung"><span>Zufällig etwas schicker angezogen<br><small style="color:var(--mute)">War eh im Schrank</small></span></label>
+  <label class="chk"><input type="checkbox" data-p="3" data-v="freundschaftliches Händchenhalten (nur bei Kälte)"><span>Händchenhalten bei Kälte<br><small style="color:var(--mute)">Medizinisch sinnvoll</small></span></label>
+  <label class="chk"><input type="checkbox" data-p="1" data-v="Getränk auf meine Rechnung (Kollegialität)"><span>Ich lade ein<br><small style="color:var(--mute)">Unter Freunden völlig normal</small></span></label>
+  <label class="chk"><input type="checkbox" data-p="3" data-v="danach noch kurz mit zu mir/zu dir (nur ein Tee)"><span>Danach noch auf einen Tee<br><small style="color:var(--mute)">Wirklich nur Tee</small></span></label>
+</section>
+
+<section aria-live="polite">
+  <h2>Platonik-Messung</h2>
+  <div class="meter" role="img" aria-label="Platonik-Messung"><i id="bar"></i></div>
+  <p class="verdict" id="verdict">Bitte Angaben machen.</p>
+</section>
+
+<div class="row" style="margin-bottom:16px">
+  <button class="btn" id="go" disabled>Termin beantragen</button>
+</div>
+
+<section id="result">
+  <h2>Terminbestätigung</h2>
+  <div class="doc" id="doc"></div>
+  <div class="row">
+    <button class="btn" id="copy">Text kopieren</button>
+    <a class="btn alt" id="wa" target="_blank" rel="noopener">Per WhatsApp senden</a>
+  </div>
+</section>
+
+<p class="small">Dieses Amt bestätigt ausdrücklich, dass zwischen den Beteiligten keinerlei über Freundschaft hinausgehende Absichten bestehen. Ehrenwort.</p>
+</main>
+
+<script>
+(function(){
+  var sel={act:null,day:null,time:null};
+  var bar=document.getElementById('bar'),verdict=document.getElementById('verdict'),go=document.getElementById('go');
+  var levels=[
+    [1,"Eindeutig Freundschaft. Nichts zu sehen hier."],
+    [4,"Freundschaft, mit leichter Tendenz."],
+    [7,"Fragwürdig freundschaftlich. 🤨"],
+    [10,"Wir müssen darüber nicht reden. 🙃"],
+    [99,"Das Amt hat Zweifel an der Freundschaft. 😏"]
+  ];
+  function score(){
+    var s=0;
+    Object.keys(sel).forEach(function(k){if(sel[k])s+=+sel[k].p});
+    document.querySelectorAll('input[type=checkbox]:checked').forEach(function(c){s+=+c.dataset.p});
+    return s;
+  }
+  function update(){
+    var s=score(),ready=sel.act&&sel.day&&sel.time;
+    bar.style.width=Math.min(100,4+s*7)+'%';
+    if(!sel.act&&!sel.day&&!sel.time&&s===0){verdict.textContent="Bitte Angaben machen."}
+    else{for(var i=0;i<levels.length;i++){if(s<=levels[i][0]){verdict.textContent=levels[i][1];break}}}
+    go.disabled=!ready;
+  }
+  document.querySelectorAll('.opts').forEach(function(g){
+    g.addEventListener('click',function(e){
+      var b=e.target.closest('.opt');if(!b)return;
+      g.querySelectorAll('.opt').forEach(function(o){o.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      sel[g.dataset.k]={v:b.dataset.v,p:b.dataset.p};
+      update();
+    });
+  });
+  document.querySelectorAll('input[type=checkbox]').forEach(function(c){c.addEventListener('change',update)});
+
+
+  (function(){
+    var fx=document.getElementById('fx'),hs=['♥','♡','💕','♥'];
+    for(var i=0;i<16;i++){var e=document.createElement('span');e.textContent=hs[i%4];
+      e.style.left=(Math.random()*100)+'%';e.style.fontSize=(14+Math.random()*22)+'px';
+      e.style.animationDuration=(14+Math.random()*16)+'s';e.style.animationDelay=(-Math.random()*20)+'s';fx.appendChild(e)}
+  })();
+  function burst(){
+    var b=document.getElementById('burst');b.innerHTML='';
+    for(var i=0;i<26;i++){var e=document.createElement('span');e.textContent=i%3?'♥':'💖';
+      e.style.left=(35+Math.random()*30)+'%';e.style.bottom='10%';e.style.fontSize=(16+Math.random()*22)+'px';
+      e.style.setProperty('--dx',((Math.random()-.5)*60)+'vw');e.style.animationDelay=(Math.random()*.3)+'s';b.appendChild(e)}
+    setTimeout(function(){b.innerHTML=''},2400);
+  }
+  var text='';
+  go.addEventListener('click',function(){
+    var extras=[];
+    document.querySelectorAll('input[type=checkbox]:checked').forEach(function(c){extras.push(c.dataset.v)});
+    var nr='FR-'+Math.floor(1000+Math.random()*9000);
+    text='Aktenzeichen '+nr+'\n\n'+
+      'Hiermit wird ein rein freundschaftliches Treffen vereinbart.\n\n'+
+      'Programm: '+sel.act.v+'\n'+
+      'Termin: '+sel.day.v+', '+sel.time.v+'\n'+
+      'Besondere Vereinbarungen: '+(extras.length?extras.join('; '):'keine')+'\n'+
+      'Platonik-Wert: '+verdict.textContent+'\n\n'+
+      'Beide Parteien versichern, dass wir nur Freunde sind. 😇\n'+
+      'Gezeichnet: ______________ (bitte per Antwort bestätigen)';
+    document.getElementById('doc').textContent=text;
+    document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(text);
+    var r=document.getElementById('result');r.classList.add('on');burst();
+    r.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+  });
+  document.getElementById('copy').addEventListener('click',function(){
+    var b=this;
+    function ok(){b.textContent='Kopiert';setTimeout(function(){b.textContent='Text kopieren'},1800)}
+    try{navigator.clipboard.writeText(text).then(ok,function(){})}catch(e){}
+  });
+  update();
+})();
+</script>
+</body>
+</html>

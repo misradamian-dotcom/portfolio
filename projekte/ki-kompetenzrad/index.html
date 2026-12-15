@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>KI-Kompetenzrad</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root{
+  --bg:#0F2A2E;
+  --bg-card:#16383D;
+  --bg-card-hi:#1D444B;
+  --line:#2A4F54;
+  --gold:#E8A33D;
+  --gold-dim:#C98A2E;
+  --text:#F2EDE4;
+  --text-dim:#9FB6B4;
+  --text-dimmer:#6C8886;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:'IBM Plex Sans', sans-serif;
+  min-height:100vh;
+}
+.wrap{max-width:960px; margin:0 auto; padding:40px 20px 90px;}
+h1,h2,h3{font-family:'Fraunces',serif; font-weight:600; margin:0 0 8px; letter-spacing:-0.01em;}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em;
+  text-transform:uppercase; color:var(--gold); margin-bottom:10px;
+}
+.header{text-align:center; margin-bottom:8px;}
+.header h1{font-size:32px;}
+.header p{color:var(--text-dim); max-width:520px; margin:10px auto 0; font-size:15px; line-height:1.6;}
+
+.progress-pill{
+  display:flex; justify-content:center; margin:20px 0 30px;
+}
+.progress-pill span{
+  font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--gold);
+  border:1px solid var(--gold-dim); border-radius:20px; padding:6px 16px;
+}
+
+.wheel-wrap{display:flex; justify-content:center; margin-bottom:16px;}
+#wheel{width:100%; max-width:640px; height:auto; overflow:visible;}
+.wedge{cursor:pointer; transition: transform .2s ease, opacity .2s ease;}
+.wedge.answered{opacity:1;}
+.wedge.unanswered{opacity:0.55;}
+.wedge:hover{opacity:1;}
+.wedge-outline{fill:none; stroke:var(--bg); stroke-width:3;}
+.wedge.selected{transform-box:fill-box;}
+
+.label-title{font-family:'IBM Plex Sans',sans-serif; font-weight:600; font-size:12.5px; fill:var(--text);}
+.label-num{font-family:'IBM Plex Mono',monospace; font-size:12.5px; fill:var(--gold);}
+.label-desc{font-family:'IBM Plex Sans',sans-serif; font-size:10.5px; fill:var(--text-dimmer);}
+.label-status{font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:0.04em;}
+
+.hint{
+  text-align:center; color:var(--text-dimmer); font-family:'IBM Plex Mono',monospace;
+  font-size:12px; margin-bottom:36px;
+}
+
+/* ---- Detail panel ---- */
+.panel{
+  background:var(--bg-card); border:1px solid var(--line); border-radius:8px;
+  padding:30px 32px; min-height:180px;
+}
+.panel-placeholder{
+  color:var(--text-dimmer); text-align:center; padding:40px 10px; font-size:14px;
+}
+.panel-head{display:flex; align-items:center; gap:14px; margin-bottom:6px;}
+.panel-icon{
+  width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.panel-icon svg{width:22px; height:22px;}
+.panel-cat{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-dimmer); text-transform:uppercase; letter-spacing:0.06em;}
+.panel-title{font-size:22px;}
+.panel-desc{color:var(--text-dim); font-size:14.5px; line-height:1.55; margin:12px 0 26px;}
+
+.q-label{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--gold); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:14px;}
+.options{display:grid; gap:10px; margin-bottom:8px;}
+.option{
+  text-align:left; background:var(--bg); border:1px solid var(--line); border-radius:6px;
+  padding:14px 16px; cursor:pointer; color:var(--text); font-family:'IBM Plex Sans',sans-serif;
+  font-size:14px; line-height:1.5; transition:border-color .15s ease, background .15s ease;
+}
+.option:hover{border-color:var(--gold-dim);}
+.option.picked{border-color:var(--gold); background:var(--bg-card-hi);}
+.option .opt-level{
+  font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--text-dimmer); text-transform:uppercase;
+  letter-spacing:0.06em; display:block; margin-bottom:5px;
+}
+.option.picked .opt-level{color:var(--gold);}
+
+.feedback{
+  margin-top:22px; padding-top:20px; border-top:1px solid var(--line);
+  display:grid; gap:16px; animation:fadeIn .35s ease;
+}
+@keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+.fb-block .fb-label{font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); margin-bottom:5px;}
+.fb-block p{margin:0; font-size:14px; line-height:1.55; color:var(--text-dim);}
+
+.legend-row{display:flex; justify-content:center; gap:20px; margin-top:16px; flex-wrap:wrap;}
+.legend-row span{
+  font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-dimmer);
+  display:inline-flex; align-items:center; gap:6px;
+}
+.legend-row i{width:9px; height:9px; border-radius:50%; display:inline-block;}
+
+/* ---- Summary ---- */
+.summary{margin-top:50px; display:none;}
+.summary.show{display:block; animation:fadeIn .4s ease;}
+.summary h2{font-size:22px; text-align:center; margin-bottom:6px;}
+.summary > p{text-align:center; color:var(--text-dim); font-size:14px; margin:0 0 24px;}
+.priority-list{display:grid; gap:8px;}
+.priority-item{
+  display:flex; align-items:center; gap:14px; background:var(--bg-card); border:1px solid var(--line);
+  border-radius:6px; padding:12px 16px;
+}
+.priority-item .pnum{font-family:'IBM Plex Mono',monospace; color:var(--gold); font-size:13px; width:22px; flex-shrink:0;}
+.priority-item .ptitle{font-size:14px; flex:1;}
+.priority-item .plevel{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-dimmer);}
+
+.restart-row{text-align:center; margin-top:34px;}
+button.ghost{
+  background:transparent; border:1px solid var(--line); color:var(--text-dim);
+  font-family:'IBM Plex Sans',sans-serif; font-size:14px; padding:11px 20px; border-radius:2px; cursor:pointer;
+}
+button.ghost:hover{border-color:var(--gold); color:var(--gold);}
+button.ghost:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+
+@media (max-width:640px){
+  .label-title, .label-num, .label-desc{font-size:8px;}
+  .panel{padding:22px 18px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div class="eyebrow">Selbsteinschätzung · AIComp-Kompetenzrad</div>
+    <h1>Dein KI-Kompetenzrad</h1>
+    <p>12 KI-Zukunftskompetenzen im Überblick. Klick auf ein Segment, beantworte die kurze Diagnosefrage und erfahre, was dein Level bedeutet — und wie du dich gezielt weiterentwickelst.</p>
+  </div>
+
+  <div class="progress-pill"><span id="progress-text">0 von 12 eingeschätzt</span></div>
+
+  <div class="wheel-wrap">
+    <svg id="wheel" viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <div class="hint">Klick auf ein Segment, um zu starten</div>
+
+  <div class="panel" id="panel">
+    <div class="panel-placeholder">Wähle links im Rad eine Kompetenz aus, um deine Selbsteinschätzung zu starten.</div>
+  </div>
+
+  <div class="summary" id="summary">
+    <h2>Deine Prioritäten</h2>
+    <p>Diese Kompetenzen liegen aktuell am ehesten auf Einsteiger-Niveau — hier lohnt sich der nächste Entwicklungsschritt zuerst.</p>
+    <div class="priority-list" id="priority-list"></div>
+    <div class="restart-row"><button class="ghost" onclick="restart()">Neu einschätzen</button></div>
+  </div>
+
+</div>
+
+<script>
+const ICONS = {
+  initiative: '<path d="M12 3v10M12 13l-4-4M12 13l4-4M5 16h14v5H5z" stroke="white" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  system: '<circle cx="8" cy="8" r="3" stroke="white" stroke-width="1.6" fill="none"/><circle cx="16" cy="16" r="3" stroke="white" stroke-width="1.6" fill="none"/><path d="M10.5 9.5L13.5 14.5M8 11v6M16 8V2" stroke="white" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+  creative: '<path d="M12 3a6 6 0 00-3 11.2V16h6v-1.8A6 6 0 0012 3z" stroke="white" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M10 19h4M11 21h2" stroke="white" stroke-width="1.6" stroke-linecap="round"/>',
+  criticaldigital: '<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z" stroke="white" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M9.5 12l2 2 3.5-4" stroke="white" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  decision: '<path d="M12 3v6M12 9c-4 0-6 3-6 6v3M12 9c4 0 6 3 6 6v3" stroke="white" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="6" cy="19" r="1.6" fill="white"/><circle cx="18" cy="19" r="1.6" fill="white"/>',
+  selfefficacy: '<path d="M4 20c2-5 4-7 8-7s6 2 8 7" stroke="white" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="12" cy="7" r="3" stroke="white" stroke-width="1.6" fill="none"/>',
+  criticalthink: '<path d="M9 3a4 4 0 00-2 7.4V13a2 2 0 002 2h6a2 2 0 002-2v-2.6A4 4 0 0015 3" stroke="white" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M10 19h4M11 21h2" stroke="white" stroke-width="1.6" stroke-linecap="round"/>',
+  steering: '<circle cx="12" cy="12" r="8" stroke="white" stroke-width="1.6" fill="none"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4" stroke="white" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="white"/>',
+  selfdetermination: '<circle cx="12" cy="12" r="8" stroke="white" stroke-width="1.6" fill="none"/><path d="M15 9l-2 5-5 2 2-5z" stroke="white" stroke-width="1.4" fill="none" stroke-linejoin="round"/>',
+  ethics: '<path d="M12 3v14M6 8l-3 5a3 3 0 006 0zM18 8l-3 5a3 3 0 006 0zM6 8h12M8 21h8" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  cooperation: '<circle cx="8" cy="9" r="2.6" stroke="white" stroke-width="1.6" fill="none"/><circle cx="16" cy="9" r="2.6" stroke="white" stroke-width="1.6" fill="none"/><path d="M3.5 19c.6-3 2-4.6 4.5-4.6s3.9 1.6 4.5 4.6M11.5 19c.6-3 2-4.6 4.5-4.6s3.9 1.6 4.5 4.6" stroke="white" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+  communication: '<path d="M4 5h16v10H9l-4 4V15H4z" stroke="white" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="white" stroke-width="1.4" stroke-linecap="round"/>'
+};
+
+const SKILLS = [
+  { num:1, title:"Aktivitäts- & Umsetzungskompetenz", short:"Initiativ werden", color:"#8B6FD1", icon:"initiative",
+    desc:"Im Umgang mit KI selbst aktiv werden, statt auf Anleitung zu warten.",
+    q:"Was trifft am ehesten auf dich zu, wenn eine neue Aufgabe KI-Einsatz nahelegt?",
+    options:[
+      {level:"Einsteigend", text:"Ich warte meist ab, bis mir jemand zeigt, wie ich KI dafür einsetzen kann.",
+        fb:"Du nutzt KI bislang eher reaktiv — ein normaler Startpunkt.", tip:"Nimm dir bewusst eine kleine Aufgabe vor und probier KI dafür selbst aus, ohne auf Anleitung zu warten."},
+      {level:"Fortgeschritten", text:"Ich probiere KI-Tools bei neuen Aufgaben selbstständig aus, hole mir bei Unsicherheit aber Unterstützung.",
+        fb:"Du gehst KI-Themen aktiv an, holst dir bei Bedarf aber noch Rückendeckung.", tip:"Übernimm bei der nächsten Gelegenheit selbst die Initiative in einer Gruppe, z. B. indem du einen KI-Ansatz vorschlägst."},
+      {level:"Vordenkend", text:"Ich ergreife bei KI-Herausforderungen von mir aus die Initiative und entwickle eigene Lösungsansätze.",
+        fb:"Du gehst KI-Herausforderungen selbstständig und aktiv an.", tip:"Gib deine Initiative weiter, z. B. indem du eine kleine KI-Übung für andere anleitest."}
+    ]
+  },
+  { num:2, title:"Systemdesignkompetenz", short:"KI-Systeme gestalten", color:"#E1614F", icon:"system",
+    desc:"Nachvollziehen und mitgestalten, wie KI-gestützte Abläufe und Systeme aufgebaut sind.",
+    q:"Wie gehst du mit dem Aufbau von KI-Systemen (z. B. einem Chatbot-Workflow) um?",
+    options:[
+      {level:"Einsteigend", text:"Ich nutze fertige KI-Tools, habe aber noch keine Vorstellung davon, wie man so ein System mitgestaltet.",
+        fb:"Systemaufbau ist für dich aktuell eine Blackbox — das lässt sich gut Schritt für Schritt öffnen.", tip:"Schau dir ein einfaches KI-Workflow-Beispiel (z. B. ein Prompt-Chain-Tutorial) einmal komplett an."},
+      {level:"Fortgeschritten", text:"Ich kann grob nachvollziehen, wie ein KI-System aufgebaut ist, und passe einzelne Bausteine an.",
+        fb:"Du verstehst die Grundbausteine und kannst gezielt eingreifen.", tip:"Bau einmal selbst einen einfachen mehrstufigen Prompt-Ablauf für eine wiederkehrende Aufgabe."},
+      {level:"Vordenkend", text:"Ich kann KI-gestützte Abläufe oder einfache Systeme selbst konzipieren und gezielt gestalten.",
+        fb:"Du gestaltest KI-Systeme aktiv statt sie nur zu nutzen.", tip:"Dokumentiere dein Design für andere — z. B. als Vorlage für eure GenKI-Materialien."}
+    ]
+  },
+  { num:3, title:"Kreative Problemlösekompetenz", short:"Kreativ Probleme mit KI lösen", color:"#9FCB3E", icon:"creative",
+    desc:"KI gezielt und kreativ einsetzen, um auch ungewöhnliche Probleme zu lösen.",
+    q:"Wie setzt du KI bei kniffligen oder ungewohnten Problemen ein?",
+    options:[
+      {level:"Einsteigend", text:"Ich nutze KI meist für Standardaufgaben — bei kniffligen Problemen fällt mir der kreative Einsatz schwer.",
+        fb:"Für Standardfälle klappt's schon — kreativer Einsatz ist der nächste Schritt.", tip:"Nimm ein aktuelles Problem und lass dir von der KI bewusst drei ungewöhnliche Lösungsansätze geben."},
+      {level:"Fortgeschritten", text:"Ich probiere bei Problemen verschiedene Wege aus, KI einzubeziehen, auch wenn nicht jeder funktioniert.",
+        fb:"Du experimentierst schon aktiv mit unterschiedlichen Ansätzen.", tip:"Kombiniere gezielt zwei KI-Ausgaben zu unterschiedlichen Ansätzen zu einer neuen, eigenen Lösung."},
+      {level:"Vordenkend", text:"Ich kombiniere KI gezielt und kreativ mit eigenen Ideen, um auch ungewöhnliche Probleme zu lösen.",
+        fb:"Du nutzt KI als echten kreativen Sparringspartner.", tip:"Teste, wie du KI gezielt zum Perspektivwechsel nutzt — z. B. indem du sie eine Gegenposition vertreten lässt."}
+    ]
+  },
+  { num:4, title:"Kritische digitale Kompetenz", short:"Nutzen & Herausforderungen einschätzen", color:"#E08A3C", icon:"criticaldigital",
+    desc:"Nutzen und Herausforderungen technischer Anwendungen fundiert einschätzen können.",
+    q:"Wie gehst du mit Chancen und Risiken von KI-Anwendungen um?",
+    options:[
+      {level:"Einsteigend", text:"Ich nutze KI-Anwendungen, ohne genauer über Chancen und Risiken nachzudenken.",
+        fb:"Die Nutzung steht bislang im Vordergrund, die Einschätzung von Risiken noch weniger.", tip:"Lies zu einem KI-Tool, das du oft nutzt, einmal gezielt einen kritischen Artikel oder Erfahrungsbericht."},
+      {level:"Fortgeschritten", text:"Ich kann bei bekannten KI-Anwendungen Vor- und Nachteile grob einschätzen.",
+        fb:"Du hast schon ein gutes Gespür für Chancen und Grenzen bekannter Tools.", tip:"Vergleiche bei einer neuen Anwendung bewusst Nutzen und Risiken, bevor du sie produktiv einsetzt."},
+      {level:"Vordenkend", text:"Ich schätze Nutzen und Herausforderungen verschiedenster KI-Anwendungen fundiert und differenziert ein.",
+        fb:"Du triffst begründete, differenzierte Einschätzungen — auch bei neuen Tools.", tip:"Teile deine Einschätzung mit anderen, z. B. als kurze Tool-Bewertung für eure Materialien."}
+    ]
+  },
+  { num:5, title:"Entscheidungskompetenz", short:"KI in Entscheidungen nutzen", color:"#3FA6A0", icon:"decision",
+    desc:"KI gezielt als einen Baustein fundierter Entscheidungsprozesse einsetzen.",
+    q:"Welche Rolle spielt KI bei Entscheidungen, die du triffst?",
+    options:[
+      {level:"Einsteigend", text:"KI spielt bei meinen Entscheidungen bisher kaum eine bewusste Rolle.",
+        fb:"Entscheidungen triffst du aktuell noch weitgehend ohne KI-Einbindung.", tip:"Nutze KI bei der nächsten kleineren Entscheidung bewusst, um zusätzliche Argumente zu sammeln."},
+      {level:"Fortgeschritten", text:"Ich beziehe KI-Ergebnisse in Entscheidungen ein, wäge sie aber nicht immer systematisch ab.",
+        fb:"KI fließt schon ein, eine systematische Abwägung fehlt aber noch.", tip:"Leg dir ein einfaches Raster an (Für/Wider/Unsicherheit), um KI-Input strukturiert einzuordnen."},
+      {level:"Vordenkend", text:"Ich nutze KI gezielt als einen von mehreren Bausteinen fundierter Entscheidungen.",
+        fb:"Du integrierst KI-Input souverän und ausgewogen in deine Entscheidungsprozesse.", tip:"Reflektiere regelmäßig, bei welchen Entscheidungsarten KI wirklich einen Mehrwert bringt — und bei welchen nicht."}
+    ]
+  },
+  { num:6, title:"Selbstwirksamkeit", short:"KI-Herausforderungen bewältigen", color:"#3FA85C", icon:"selfefficacy",
+    desc:"Überzeugung, KI-bezogene Herausforderungen aus eigener Kraft bewältigen zu können.",
+    q:"Wie sicher fühlst du dich, wenn eine KI-bezogene Herausforderung auf dich zukommt?",
+    options:[
+      {level:"Einsteigend", text:"Bei KI-bezogenen Problemen zweifle ich oft, ob ich das selbst hinbekomme.",
+        fb:"Unsicherheit bei neuen KI-Themen ist normal — Erfahrung baut sie ab.", tip:"Sammle bewusst kleine Erfolgserlebnisse: löse eine einfache KI-Aufgabe komplett allein."},
+      {level:"Fortgeschritten", text:"Ich traue mir bei den meisten KI-Herausforderungen zu, eine Lösung zu finden — manchmal mit Unterstützung.",
+        fb:"Du hast schon ein solides Grundvertrauen in deine Fähigkeiten.", tip:"Stell dich bewusst einer etwas anspruchsvolleren KI-Aufgabe ohne Rückfrage bei anderen."},
+      {level:"Vordenkend", text:"Ich bin überzeugt, auch neue und unbekannte KI-Herausforderungen aus eigener Kraft bewältigen zu können.",
+        fb:"Du gehst mit hoher Selbstsicherheit an unbekannte KI-Themen heran.", tip:"Nutze dein Vertrauen, um andere bei unsicheren KI-Fragen zu unterstützen."}
+    ]
+  },
+  { num:7, title:"Kritisches Denken", short:"KI-Einfluss hinterfragen", color:"#4C86C9", icon:"criticalthink",
+    desc:"Hinterfragen, wie KI eigene Handlungen und Entscheidungen beeinflusst.",
+    q:"Wie gehst du mit den Ausgaben von KI-Tools um?",
+    options:[
+      {level:"Einsteigend", text:"Ich übernehme KI-Ergebnisse meist so, wie sie kommen.",
+        fb:"Eine eigene Prüfung findet aktuell noch selten statt.", tip:"Stell dir bei jeder KI-Antwort die Frage: Was fehlt hier, was würde ein Gegenargument sagen?"},
+      {level:"Fortgeschritten", text:"Ich hinterfrage KI-Ausgaben grundsätzlich, aber nicht immer systematisch.",
+        fb:"Du hinterfragst schon, noch ohne feste Methode.", tip:"Arbeite mit einer festen Mini-Checkliste (Quelle, Beleg, Gegenposition) statt aus dem Bauch heraus zu urteilen."},
+      {level:"Vordenkend", text:"Ich reflektiere gezielt, wie KI mein Denken und meine Entscheidungen beeinflusst, und ordne das kritisch ein.",
+        fb:"Du reflektierst nicht nur die KI-Ausgabe, sondern auch ihren Einfluss auf dich selbst.", tip:"Gib dein Vorgehen an andere weiter — Erklären schärft die eigene Methode noch weiter."}
+    ]
+  },
+  { num:8, title:"Aktive Steuerungsfähigkeit", short:"KI gezielt für mich nutzen", color:"#D14C86", icon:"steering",
+    desc:"KI-Systeme gezielt an die eigenen Ziele anpassen und steuern.",
+    q:"Wie nutzt du Einstellungen und Prompts, um KI-Ergebnisse zu beeinflussen?",
+    options:[
+      {level:"Einsteigend", text:"Ich nutze KI-Tools meist so, wie sie voreingestellt sind.",
+        fb:"Du nutzt KI bislang eher wie sie kommt, ohne viel Steuerung.", tip:"Ergänze deinen nächsten Prompt bewusst um Kontext, Ziel und gewünschtes Format."},
+      {level:"Fortgeschritten", text:"Ich passe Prompts und Einstellungen an, um bessere Ergebnisse zu bekommen.",
+        fb:"Du steuerst schon aktiv über Prompt-Anpassungen.", tip:"Lerne ein festes Prompt-Muster (Rolle – Aufgabe – Kontext – Format) und wende es konsequent an."},
+      {level:"Vordenkend", text:"Ich steuere KI-Systeme gezielt und angepasst an meine jeweiligen Ziele.",
+        fb:"Du hast die Steuerung von KI-Systemen souverän im Griff.", tip:"Teste fortgeschrittene Techniken wie Few-Shot-Prompting oder verkettete Prompt-Abläufe."}
+    ]
+  },
+  { num:9, title:"Selbstbestimmtheit", short:"Selbstbestimmt mit KI handeln", color:"#8C97A0", icon:"selfdetermination",
+    desc:"Bewusst entscheiden, wann, wofür und wie man KI einsetzt — und wann nicht.",
+    q:"Wie bewusst triffst du die Entscheidung, KI einzusetzen?",
+    options:[
+      {level:"Einsteigend", text:"Ich merke manchmal erst hinterher, wie stark eine KI-Antwort meine Entscheidung beeinflusst hat.",
+        fb:"Der Einsatz von KI läuft bei dir teils noch unbewusst ab.", tip:"Frag dich vor der nächsten KI-Nutzung kurz: Warum genau setze ich sie hier ein?"},
+      {level:"Fortgeschritten", text:"Ich bin mir meist bewusst, wann und warum ich KI einsetze.",
+        fb:"Du triffst die Nutzungsentscheidung schon überwiegend bewusst.", tip:"Leg bewusst KI-freie Phasen für Aufgaben fest, bei denen dir eigenes Denken besonders wichtig ist."},
+      {level:"Vordenkend", text:"Ich entscheide bewusst und selbstbestimmt, wann, wofür und wie ich KI einsetze — und wann nicht.",
+        fb:"Du hast eine klare, reflektierte Haltung zu deinem KI-Einsatz.", tip:"Reflektiere regelmäßig mit anderen, wie sich eure jeweilige KI-Nutzung entwickelt."}
+    ]
+  },
+  { num:10, title:"Ethische Kompetenz", short:"Ethisches Bewusstsein für KI", color:"#C9A227", icon:"ethics",
+    desc:"Ethisch relevante Fragen rund um KI erkennen und reflektiert einordnen.",
+    q:"Wie gehst du mit ethischen Fragen rund um KI-Nutzung um (z. B. Kennzeichnung, Fairness)?",
+    options:[
+      {level:"Einsteigend", text:"Ethische Fragen rund um KI spielen für mich noch selten eine Rolle.",
+        fb:"Ethische Aspekte stehen bei dir aktuell noch im Hintergrund.", tip:"Lies die offiziellen Vorgaben deiner Hochschule zum KI-Einsatz einmal komplett durch."},
+      {level:"Fortgeschritten", text:"Ich kenne die wichtigsten ethischen Grundsätze und halte mich meist daran.",
+        fb:"Du kennst die Regeln und hältst dich meist daran.", tip:"Überlege bei jeder Abgabe aktiv: Muss ich hier kennzeichnen, was und wie KI beigetragen hat?"},
+      {level:"Vordenkend", text:"Ich reflektiere ethische Fragen zu KI aktiv, auch in Grenzfällen, und beziehe klar Position.",
+        fb:"Du beziehst auch bei ethischen Grenzfällen eine klare, reflektierte Position.", tip:"Diskutiere Grenzfälle bewusst mit anderen — das schärft dein Urteil weiter."}
+    ]
+  },
+  { num:11, title:"Kooperationskompetenz", short:"In KI-Projekten zusammenarbeiten", color:"#4B3F8C", icon:"cooperation",
+    desc:"In KI-Projekten mit anderen effektiv und rollenklar zusammenarbeiten.",
+    q:"Wie läuft die Zusammenarbeit bei KI-bezogenen Aufgaben oder Projekten für dich ab?",
+    options:[
+      {level:"Einsteigend", text:"KI-bezogene Aufgaben erledige ich meist allein.",
+        fb:"Zusammenarbeit bei KI-Themen findet bei dir aktuell selten statt.", tip:"Sprich dich beim nächsten KI-Thema bewusst mit einer weiteren Person ab, statt es allein zu lösen."},
+      {level:"Fortgeschritten", text:"Ich arbeite in KI-Projekten mit anderen zusammen, Rollen und Abstimmung könnten aber klarer sein.",
+        fb:"Die Zusammenarbeit klappt schon, die Struktur darin ist noch ausbaufähig.", tip:"Klärt zu Beginn eines KI-Projekts explizit, wer welche Rolle übernimmt."},
+      {level:"Vordenkend", text:"Ich arbeite in KI-Projekten effektiv mit anderen zusammen und bringe unterschiedliche Perspektiven produktiv ein.",
+        fb:"Du gestaltest Zusammenarbeit in KI-Projekten aktiv und produktiv.", tip:"Übernimm bewusst eine moderierende Rolle, um unterschiedliche Perspektiven im Team zusammenzuführen."}
+    ]
+  },
+  { num:12, title:"Kommunikationskompetenz", short:"KI-Themen formulieren & diskutieren", color:"#4FA9D8", icon:"communication",
+    desc:"KI-Themen konkret formulieren, erklären und mit anderen diskutieren.",
+    q:"Wie sicher fühlst du dich, KI-Themen für andere zu erklären oder darüber zu diskutieren?",
+    options:[
+      {level:"Einsteigend", text:"Es fällt mir schwer, KI-Themen für andere klar und verständlich zu erklären.",
+        fb:"Das Erklären von KI-Themen ist für dich noch eine Hürde.", tip:"Erklär ein KI-Konzept einmal einer Person ohne Vorwissen — das zeigt dir, wo es noch hakt."},
+      {level:"Fortgeschritten", text:"Ich kann KI-Themen erklären, tue mich mit Fachdiskussionen aber noch etwas schwer.",
+        fb:"Erklären klappt schon gut, tiefere Fachdiskussionen sind der nächste Schritt.", tip:"Beteilige dich aktiv an einer Diskussion zu einem KI-Thema, das dich unsicher macht."},
+      {level:"Vordenkend", text:"Ich kann KI-Themen präzise formulieren und auch kontrovers mit anderen diskutieren.",
+        fb:"Du bewegst dich sicher und präzise in KI-Diskussionen.", tip:"Moderiere selbst eine Diskussionsrunde zu einem aktuellen KI-Thema, z. B. im GenKI-Tutoring."}
+    ]
+  }
+];
+
+let answers = new Array(SKILLS.length).fill(null);
+let selectedIndex = null;
+
+function polar(cx, cy, r, angleDeg){
+  const a = (angleDeg - 90) * Math.PI / 180;
+  return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+}
+
+function wedgePath(cx, cy, rInner, rOuter, startAngle, endAngle){
+  const p1 = polar(cx, cy, rOuter, startAngle);
+  const p2 = polar(cx, cy, rOuter, endAngle);
+  const p3 = polar(cx, cy, rInner, endAngle);
+  const p4 = polar(cx, cy, rInner, startAngle);
+  const largeArc = (endAngle - startAngle) > 180 ? 1 : 0;
+  return `M ${p1.x} ${p1.y} A ${rOuter} ${rOuter} 0 ${largeArc} 1 ${p2.x} ${p2.y} L ${p3.x} ${p3.y} A ${rInner} ${rInner} 0 ${largeArc} 0 ${p4.x} ${p4.y} Z`;
+}
+
+function buildWheel(){
+  const svg = document.getElementById('wheel');
+  const cx=350, cy=350, rInner=70, rOuter=230, iconR=150, labelR=255;
+  const n = SKILLS.length;
+  const step = 360/n;
+  let html = '';
+
+  SKILLS.forEach((s,i)=>{
+    const start = i*step, end = (i+1)*step, mid = start + step/2;
+    const path = wedgePath(cx,cy,rInner,rOuter,start,end);
+    html += `<path class="wedge unanswered" data-i="${i}" d="${path}" fill="${s.color}" onclick="openSkill(${i})"/>`;
+    html += `<path d="${path}" fill="none" stroke="var(--bg)" stroke-width="3" style="pointer-events:none"/>`;
+
+    // icon
+    const ip = polar(cx,cy,iconR,mid);
+    html += `<g transform="translate(${ip.x-12},${ip.y-12})" style="pointer-events:none">
+               <svg width="24" height="24" viewBox="0 0 24 24">${ICONS[s.icon]}</svg>
+             </g>`;
+
+    // number badge near icon
+    const np = polar(cx,cy,iconR-32,mid);
+    html += `<text x="${np.x}" y="${np.y}" text-anchor="middle" dominant-baseline="middle" class="label-num" style="pointer-events:none">${s.num}</text>`;
+
+    // outside label (title + desc)
+    const lp = polar(cx,cy,labelR,mid);
+    let anchor = 'middle';
+    const cosv = Math.cos((mid-90)*Math.PI/180);
+    if(cosv > 0.25) anchor = 'start';
+    else if(cosv < -0.25) anchor = 'end';
+    html += `<text x="${lp.x}" y="${lp.y-6}" text-anchor="${anchor}" class="label-title" style="pointer-events:none">${s.title}</text>`;
+    html += `<text x="${lp.x}" y="${lp.y+10}" text-anchor="${anchor}" class="label-desc" style="pointer-events:none">${s.short}</text>`;
+    html += `<text x="${lp.x}" y="${lp.y+24}" text-anchor="${anchor}" class="label-status" fill="var(--text-dimmer)" id="status-${i}" style="pointer-events:none">Noch offen</text>`;
+  });
+
+  // center hub
+  html += `<circle cx="${cx}" cy="${cy}" r="${rInner-4}" fill="var(--bg-card)" stroke="var(--line)" style="pointer-events:none"/>`;
+  html += `<text x="${cx}" y="${cy-6}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="20" fill="var(--gold)" style="pointer-events:none">AIComp</text>`;
+  html += `<text x="${cx}" y="${cy+14}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--text-dimmer)" style="pointer-events:none">12 Kompetenzen</text>`;
+
+  svg.innerHTML = html;
+}
+
+function updateProgressUI(){
+  const answeredCount = answers.filter(a=>a!==null).length;
+  document.getElementById('progress-text').textContent = `${answeredCount} von ${SKILLS.length} eingeschätzt`;
+  SKILLS.forEach((s,i)=>{
+    const wedge = document.querySelector(`.wedge[data-i="${i}"]`);
+    const status = document.getElementById(`status-${i}`);
+    if(answers[i] !== null){
+      wedge.classList.remove('unanswered'); wedge.classList.add('answered');
+      status.textContent = answers[i].level;
+      status.setAttribute('fill', 'var(--gold)');
+    } else {
+      wedge.classList.remove('answered'); wedge.classList.add('unanswered');
+      status.textContent = 'Noch offen';
+      status.setAttribute('fill', 'var(--text-dimmer)');
+    }
+  });
+  if(answeredCount === SKILLS.length){
+    renderSummary();
+    document.getElementById('summary').classList.add('show');
+  } else {
+    document.getElementById('summary').classList.remove('show');
+  }
+}
+
+function openSkill(i){
+  selectedIndex = i;
+  const s = SKILLS[i];
+  const panel = document.getElementById('panel');
+  const picked = answers[i];
+
+  let optionsHtml = s.options.map((o,oi)=>`
+    <div class="option ${picked && picked.optIndex===oi ? 'picked':''}" onclick="pickOption(${i},${oi})">
+      <span class="opt-level">${o.level}</span>${o.text}
+    </div>
+  `).join('');
+
+  let feedbackHtml = '';
+  if(picked){
+    feedbackHtml = `
+      <div class="feedback">
+        <div class="fb-block">
+          <div class="fb-label">Was dein Level bedeutet</div>
+          <p>${picked.fb}</p>
+        </div>
+        <div class="fb-block">
+          <div class="fb-label">So baust du das weiter aus</div>
+          <p>${picked.tip}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  panel.innerHTML = `
+    <div class="panel-head">
+      <div class="panel-icon" style="background:${s.color}"><svg viewBox="0 0 24 24">${ICONS[s.icon]}</svg></div>
+      <div>
+        <div class="panel-cat">Kompetenz ${s.num} / 12</div>
+        <div class="panel-title">${s.title}</div>
+      </div>
+    </div>
+    <p class="panel-desc">${s.desc}</p>
+    <div class="q-label">Diagnosefrage</div>
+    <p style="font-size:15px; margin:0 0 16px; color:var(--text);">${s.q}</p>
+    <div class="options">${optionsHtml}</div>
+    ${feedbackHtml}
+  `;
+  panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function pickOption(i, oi){
+  const o = SKILLS[i].options[oi];
+  answers[i] = { level:o.level, fb:o.fb, tip:o.tip, optIndex:oi };
+  updateProgressUI();
+  openSkill(i);
+}
+
+function renderSummary(){
+  const list = document.getElementById('priority-list');
+  const order = { "Einsteigend":0, "Fortgeschritten":1, "Vordenkend":2 };
+  const items = SKILLS.map((s,i)=>({ s, a:answers[i] }))
+    .sort((x,y)=> order[x.a.level] - order[y.a.level]);
+  list.innerHTML = items.map(({s,a})=>`
+    <div class="priority-item">
+      <span class="pnum">${String(s.num).padStart(2,'0')}</span>
+      <span class="ptitle">${s.title}</span>
+      <span class="plevel">${a.level}</span>
+    </div>
+  `).join('');
+}
+
+function restart(){
+  answers = new Array(SKILLS.length).fill(null);
+  selectedIndex = null;
+  updateProgressUI();
+  document.getElementById('panel').innerHTML = '<div class="panel-placeholder">Wähle links im Rad eine Kompetenz aus, um deine Selbsteinschätzung zu starten.</div>';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+buildWheel();
+updateProgressUI();
+</script>
+</body>
+</html>
