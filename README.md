@@ -10,7 +10,6 @@ Die Projekte hier sind zusammen mit KI entstanden (Vibe-Coding). Bei jedem Proje
 | Projekt | Worum geht es | Ansehen |
 |---|---|---|
 | [KI-Kompetenzrad](projekte/ki-kompetenzrad/README.md) | Interaktive Selbsteinschätzung zu 12 KI-Kompetenzen, im GenKI-Tutorium eingesetzt | [Live-Demo](https://misradamian-dotcom.github.io/portfolio/projekte/ki-kompetenzrad/) |
-| [Königliches Terminamt](projekte/koenigliches-terminamt/README.md) | Kleine Web-App im Märchen-Stil, ein Humor-Projekt | [Live-Demo](https://misradamian-dotcom.github.io/portfolio/projekte/koenigliches-terminamt/) |
 | [Bewerbungs-Generator](projekte/bewerbungs-generator/README.md) | Python-Tool: aus Profil und Stellenanzeige entstehen Lebenslauf, Anschreiben und Mailtext | Code und Beispiel im Ordner |
 
 ## Kontakt
