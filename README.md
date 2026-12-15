@@ -10,7 +10,7 @@ Die Projekte hier sind zusammen mit KI entstanden (Vibe-Coding). Bei jedem Proje
 | Projekt | Worum geht es | Ansehen |
 |---|---|---|
 | [KI-Kompetenzrad](projekte/ki-kompetenzrad/README.md) | Interaktive Selbsteinschätzung zu 12 KI-Kompetenzen, im GenKI-Tutorium eingesetzt | [Live-Demo](https://misradamian-dotcom.github.io/portfolio/projekte/ki-kompetenzrad/) |
-| [Smart-Ring-Auswertung](projekte/smart-ring-auswertung/README.md) | Prototyp einer Ring-App: aus Rohdaten werden Workouts, Kalorien und ein Tagesbudget (simulierte Daten) | [Live-Demo](https://misradamian-dotcom.github.io/portfolio/projekte/smart-ring-auswertung/) |
+| [Smart-Ring-Auswertung](projekte/smart-ring-auswertung/README.md) | Eigene App zu meinem Smart Ring (Bluetooth, Rohdaten): daraus werden Workouts, Kalorien und ein Tagesbudget. Die Demo nutzt simulierte Daten | [Live-Demo](https://misradamian-dotcom.github.io/portfolio/projekte/smart-ring-auswertung/) |
 | [Rätsel-Challenge](projekte/raetsel-challenge/README.md) | Browser-Spiel mit vier Rätseln und Rubbel-Gutschein | [Live-Demo](https://misradamian-dotcom.github.io/portfolio/projekte/raetsel-challenge/) |
 | [Bewerbungs-Generator](projekte/bewerbungs-generator/README.md) | Python-Tool: aus Profil und Stellenanzeige entstehen Lebenslauf, Anschreiben und Mailtext | Code und Beispiel im Ordner |
 

@@ -1,6 +1,6 @@
 # Smart-Ring-Auswertung
 
-Prototyp für eine eigene App zu meinem Smart Ring. Er zeigt, wie aus Rohdaten (Puls, Schritte, Bewegung im Minutentakt) Workouts, Kalorien und ein Tagesbudget werden.
+Auswertung aus meiner eigenen Smart-Ring-App. Sie zeigt, wie aus Rohdaten (Puls, Schritte, Bewegung im Minutentakt) Workouts, Kalorien und ein Tagesbudget werden.
 
 **Live ansehen:** https://misradamian-dotcom.github.io/portfolio/projekte/smart-ring-auswertung/
 
@@ -11,7 +11,7 @@ Prototyp für eine eigene App zu meinem Smart Ring. Er zeigt, wie aus Rohdaten (
 - Zu jedem Workout sieht man die Rohzeilen und die Begründung der Erkennung, dazu CSV-Export
 
 ## Wichtig
-Die Daten sind **simuliert**. Der Prototyp liest den Ring noch nicht aus. Die Bluetooth-Anbindung ist der nächste Schritt (Protokoll-Test mit einem Python-Skript, dann die App). Das gesamte Konzept steht in meinem Konzeptdokument zur Ring-App.
+Die Daten in der Demo sind **simuliert**, im selben Format wie die Rohdaten meines Rings. Ich habe mit dem Ring eine Bluetooth-Verbindung hergestellt, die Rohdaten ausgelesen und daraus meine eigene App gebaut. Meine echten Messwerte zeige ich aus privaten Gründen nicht, deshalb gibt es hier die Simulation. Der Ring ist aktuell nicht mehr im Einsatz.
 
 ## Entstehung
-Konzept, Rechenregeln und Aufbau stammen von mir. Den Code habe ich mit Claude umgesetzt. Kein Medizinprodukt, die Kalorien sind Schätzungen.
+Konzept, Rechenregeln und Aufbau stammen von mir. Den Code dieser Demo habe ich mit Claude umgesetzt. Kein Medizinprodukt, die Kalorien sind Schätzungen.
