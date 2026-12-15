@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rätsel-Challenge</title>
+<style>
+:root{color-scheme:dark;--bg:#10163a;--bg2:#1b2357;--ink:#f4f1ea;--dim:#aab0d6;--y:#ffd23f;--p:#ff5d8f;--g:#3ee0a8;--b:#5aa9ff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;background-image:radial-gradient(circle at 20% 10%,#25307a 0,transparent 45%),radial-gradient(circle at 90% 90%,#3a1d5c 0,transparent 40%)}
+h1,h2{font-family:"Trebuchet MS",system-ui,sans-serif;line-height:1.08;margin:0 0 12px}
+h1{font-size:clamp(32px,8vw,48px);font-weight:800}
+h2{font-size:clamp(26px,6.5vw,36px);font-weight:700}
+button,input{font:inherit}
+main{max-width:520px;margin:0 auto;padding:20px 18px 40px;min-height:100%;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-size:14px;color:var(--dim)}
+.bar{flex:1;height:8px;background:#ffffff1c;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--y),var(--p));transition:width .5s}
+.scr{display:none;flex:1;flex-direction:column;animation:in .45s ease}
+.scr.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.lvl{font-weight:700;color:var(--y);font-size:15px;margin-bottom:6px}
+p{margin:0 0 14px}
+.q{background:var(--bg2);border:1px solid #ffffff1a;border-radius:18px;padding:18px;margin:6px 0 16px;font-size:18px}
+.big{font-weight:800;font-size:clamp(24px,7.5vw,36px);letter-spacing:.02em;text-align:center;margin:4px 0}
+.btn{display:block;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--y);color:#151515;font-weight:700;font-size:18px;cursor:pointer;margin-top:10px;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid #ffffff33}
+input[type=text]{width:100%;min-height:54px;border-radius:14px;border:2px solid #ffffff33;background:#0b1030;color:var(--ink);padding:0 16px;font-size:20px;outline:none}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{min-height:56px;border-radius:14px;border:2px solid #ffffff2a;background:var(--bg2);color:var(--ink);font-weight:700;font-size:18px;cursor:pointer}
+.fb{min-height:48px;margin-top:12px;font-weight:600;color:var(--p)}
+.fb.ok{color:var(--g)}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.small{font-size:14px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 6px}
+.tile{aspect-ratio:1;border-radius:22px;border:0;cursor:pointer;opacity:.38;transition:opacity .12s,transform .12s;font-size:0}
+.tile.lit{opacity:1;transform:scale(1.04);box-shadow:0 0 34px currentColor}
+.grid.off .tile{pointer-events:none}
+.card{position:relative;border-radius:18px;overflow:hidden;margin:10px 0;touch-action:none;box-shadow:0 18px 50px #0008;user-select:none;-webkit-user-select:none}
+.voucher{background:linear-gradient(135deg,#fff7d6,#ffe08a);color:#3a2a00;padding:26px 22px;text-align:center}
+.voucher .tag{font-size:13px;letter-spacing:.25em;font-weight:700}
+.voucher .main{font-size:28px;font-weight:800;margin:10px 0 6px}
+.voucher .sub{font-size:15px}
+.voucher .code{margin-top:14px;font-family:ui-monospace,Menlo,monospace;font-size:13px;border-top:2px dashed #3a2a0055;padding-top:10px}
+#sc{position:absolute;inset:0;width:100%;height:100%;cursor:grab;transition:opacity .8s}
+#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="conf" aria-hidden="true"></canvas>
+<main>
+  <div class="top"><span id="stage">Sicherheitsstufe 0/4</span><div class="bar"><i id="bar"></i></div></div>
+
+  <section class="scr on" id="s0">
+    <svg viewBox="0 0 120 120" width="120" height="120" style="margin:8px auto 14px;display:block" aria-hidden="true">
+      <rect x="18" y="52" width="84" height="60" rx="12" fill="#ffd23f"/>
+      <path d="M36 52V38a24 24 0 0 1 48 0v14" fill="none" stroke="#ffd23f" stroke-width="10"/>
+      <circle cx="60" cy="78" r="8" fill="#10163a"/><rect x="56" y="80" width="8" height="18" rx="3" fill="#10163a"/>
+    </svg>
+    <h1>Zugriff verweigert.</h1>
+    <p>Hinter diesem Schloss wartet eine Belohnung. Gesichert ist sie mit vier kleinen Rätseln.</p>
+    <p>Ein bisschen Köpfchen, ein gutes Gedächtnis und ein Hauch Misstrauen gegenüber Fangfragen reichen.</p>
+    <p class="small">4 Stufen. Kein Zeitdruck. Raten ist erlaubt.</p>
+    <div style="flex:1"></div>
+    <button class="btn" data-go="1">Challenge annehmen</button>
+  </section>
+
+  <section class="scr" id="s1">
+    <div class="lvl">Stufe 1 · Zahlenfolge</div>
+    <h2>Welche Zahl kommt als Nächstes?</h2>
+    <div class="q"><div class="big">2 · 6 · 12 · 20 · 30 · ?</div></div>
+    <input type="text" id="a1" inputmode="numeric" autocomplete="off" placeholder="Deine Antwort" aria-label="Antwort Stufe 1">
+    <button class="btn" id="b1">Prüfen</button>
+    <div class="fb" id="f1" aria-live="polite"></div>
+  </section>
+
+  <section class="scr" id="s2">
+    <div class="lvl">Stufe 2 · Fangfrage</div>
+    <h2>Nicht zu schnell antworten.</h2>
+    <div class="q">Ein Schläger und ein Ball kosten zusammen <b>1,10 €</b>. Der Schläger kostet <b>1 € mehr</b> als der Ball. Wie viel kostet der Ball?</div>
+    <div class="opts" id="o2"></div>
+    <div class="fb" id="f2" aria-live="polite"></div>
+  </section>
+
+  <section class="scr" id="s3">
+    <div class="lvl">Stufe 3 · Gedächtnis</div>
+    <h2>Merk dir die Reihenfolge.</h2>
+    <p id="m3">Die Felder leuchten nacheinander auf. Tipp sie danach in genau der Reihenfolge an. 3 Runden.</p>
+    <div class="grid off" id="g3"></div>
+    <button class="btn" id="b3">Start</button>
+    <div class="fb" id="f3" aria-live="polite"></div>
+  </section>
+
+  <section class="scr" id="s4">
+    <div class="lvl">Stufe 4 · Letztes Schloss</div>
+    <h2>Ein Rätsel noch.</h2>
+    <div class="q">Ich werde immer nasser, je mehr ich trockne. Was bin ich?</div>
+    <input type="text" id="a4" autocomplete="off" placeholder="Ein Wort" aria-label="Antwort Stufe 4">
+    <button class="btn" id="b4">Prüfen</button>
+    <div class="fb" id="f4" aria-live="polite"></div>
+  </section>
+
+  <section class="scr" id="s5">
+    <div class="lvl">Zugriff gewährt</div>
+    <h2>Geschafft. Jetzt rubbeln.</h2>
+    <p>Fahr mit dem Finger oder der Maus über die graue Fläche, um die Belohnung freizulegen.</p>
+    <div class="card" id="card">
+      <div class="voucher">
+        <div class="tag">GUTSCHEIN</div>
+        <div class="main">Eine Runde Kaffee und Kuchen</div>
+        <div class="sub">Einzulösen bei der nächsten Gelegenheit</div>
+        <div class="code" id="code">Nr. RC-0000</div>
+      </div>
+      <canvas id="sc" aria-label="Rubbelfläche"></canvas>
+    </div>
+    <div class="fb ok" id="f5" aria-live="polite"></div>
+    <div style="flex:1"></div>
+    <button class="btn alt" id="again">Nochmal spielen</button>
+  </section>
+</main>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var cur=0,done=0;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  function show(n){
+    document.querySelectorAll('.scr').forEach(function(s){s.classList.remove('on')});
+    $('s'+n).classList.add('on');cur=n;
+    var d=Math.min(n,4);
+    $('stage').textContent=n>=5?'Zugriff gewährt':'Sicherheitsstufe '+Math.max(0,n-1)+'/4';
+    $('bar').style.width=(n>=5?100:Math.max(0,(n-1))*25)+'%';
+    var f=$('s'+n).querySelector('input');if(f&&n>0){try{f.focus({preventScroll:true})}catch(e){}}
+  }
+  function norm(s){return s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'')}
+  function bad(id,msg,el){var f=$(id);f.className='fb';f.textContent=msg;if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}}
+  function good(id,msg){var f=$(id);f.className='fb ok';f.textContent=msg}
+
+  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.go)})});
+
+  /* Stufe 1 */
+  function c1(){
+    var v=norm($('a1').value);
+    if(v==='42'){good('f1','Richtig. Differenzen 4, 6, 8, 10, 12.');setTimeout(function(){show(2)},800)}
+    else bad('f1','Nicht ganz. Schau dir die Abstände zwischen den Zahlen an.',$('a1'));
+  }
+  $('b1').addEventListener('click',c1);
+  $('a1').addEventListener('keydown',function(e){if(e.key==='Enter')c1()});
+
+  /* Stufe 2 */
+  var opts=[['0,10 €',0],['0,05 €',1],['0,15 €',0],['0,50 €',0]];
+  opts.forEach(function(o){
+    var b=document.createElement('button');b.className='opt';b.textContent=o[0];
+    b.addEventListener('click',function(){
+      if(o[1]){good('f2','Genau. Ball 0,05 €, Schläger 1,05 €, zusammen 1,10 €.');setTimeout(function(){show(3)},900)}
+      else bad('f2','Das ist die schnelle Antwort, aber leider falsch. Rechne nach.',b);
+    });
+    $('o2').appendChild(b);
+  });
+
+  /* Stufe 3 */
+  var colors=['#ffd23f','#ff5d8f','#3ee0a8','#5aa9ff'],round=0,seq=[],pos=0,busy=false;
+  var g3=$('g3');
+  colors.forEach(function(c,i){
+    var t=document.createElement('button');t.className='tile';t.style.background=c;t.style.color=c;t.setAttribute('aria-label','Feld '+(i+1));
+    t.addEventListener('click',function(){tap(i)});g3.appendChild(t);
+  });
+  var tiles=g3.children;
+  function flash(i,ms){tiles[i].classList.add('lit');setTimeout(function(){tiles[i].classList.remove('lit')},ms)}
+  function play(){
+    busy=true;g3.classList.add('off');$('b3').disabled=true;
+    seq=[];for(var k=0;k<round+3;k++)seq.push(Math.floor(Math.random()*4));
+    $('m3').textContent='Runde '+(round+1)+' von 3. Schau genau hin.';
+    var step=reduce?900:650;
+    seq.forEach(function(s,k){setTimeout(function(){flash(s,step-200)},700+k*step)});
+    setTimeout(function(){pos=0;busy=false;g3.classList.remove('off');$('m3').textContent='Jetzt du. Tipp die Reihenfolge nach.'},700+seq.length*step);
+  }
+  function tap(i){
+    if(busy)return;flash(i,150);
+    if(i!==seq[pos]){bad('f3','Falsche Reihenfolge. Die Runde startet neu.',g3);busy=true;g3.classList.add('off');setTimeout(function(){$('f3').textContent='';play()},1100);return}
+    pos++;
+    if(pos===seq.length){
+      round++;busy=true;g3.classList.add('off');
+      if(round===3){good('f3','Gedächtnis bestanden.');setTimeout(function(){show(4)},900)}
+      else{good('f3','Richtig. Weiter mit Runde '+(round+1)+'.');setTimeout(function(){$('f3').textContent='';play()},1000)}
+    }
+  }
+  $('b3').addEventListener('click',function(){round=0;$('f3').textContent='';play()});
+
+  /* Stufe 4 */
+  function c4(){
+    var v=norm($('a4').value);
+    if(v==='handtuch'||v==='einhandtuch'||v==='tuch'||v==='badetuch'){good('f4','Ein Handtuch. Das letzte Schloss ist offen.');setTimeout(function(){show(5);prepScratch()},900)}
+    else bad('f4','Nein. Denk an das Badezimmer.',$('a4'));
+  }
+  $('b4').addEventListener('click',c4);
+  $('a4').addEventListener('keydown',function(e){if(e.key==='Enter')c4()});
+
+  /* Rubbelkarte */
+  var sc=$('sc'),ctx,drawing=false,revealed=false,moves=0;
+  function prepScratch(){
+    revealed=false;moves=0;sc.style.opacity=1;sc.style.pointerEvents='auto';$('f5').textContent='';
+    $('code').textContent='Nr. RC-'+Math.floor(1000+Math.random()*9000);
+    var r=$('card').getBoundingClientRect();
+    var dpr=window.devicePixelRatio||1;
+    sc.width=Math.max(1,Math.round(r.width*dpr));sc.height=Math.max(1,Math.round(r.height*dpr));
+    ctx=sc.getContext('2d');ctx.globalCompositeOperation='source-over';
+    var gr=ctx.createLinearGradient(0,0,sc.width,sc.height);gr.addColorStop(0,'#b9bdc9');gr.addColorStop(.5,'#8e93a6');gr.addColorStop(1,'#b9bdc9');
+    ctx.fillStyle=gr;ctx.fillRect(0,0,sc.width,sc.height);
+    ctx.fillStyle='#ffffff55';ctx.font='bold '+Math.round(22*dpr)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('HIER RUBBELN',sc.width/2,sc.height/2);
+  }
+  function pt(e){var r=sc.getBoundingClientRect();return{x:(e.clientX-r.left)*sc.width/r.width,y:(e.clientY-r.top)*sc.height/r.height}}
+  function scratch(e){
+    if(!drawing||revealed)return;var p=pt(e);
+    ctx.globalCompositeOperation='destination-out';ctx.fillStyle='#000';ctx.beginPath();ctx.arc(p.x,p.y,26*(window.devicePixelRatio||1),0,7);ctx.fill();
+    if(++moves%8===0)check();
+  }
+  function check(){
+    var w=sc.width,h=sc.height,d=ctx.getImageData(0,0,w,h).data,clear=0,n=0;
+    for(var i=3;i<d.length;i+=4*97){n++;if(d[i]===0)clear++}
+    if(clear/n>.5)reveal();
+  }
+  function reveal(){
+    if(revealed)return;revealed=true;sc.style.opacity=0;sc.style.pointerEvents='none';
+    $('f5').textContent='Belohnung freigelegt. Gut gemacht.';confetti();
+  }
+  sc.addEventListener('pointerdown',function(e){drawing=true;try{sc.setPointerCapture(e.pointerId)}catch(x){}scratch(e)});
+  sc.addEventListener('pointermove',scratch);
+  sc.addEventListener('pointerup',function(){drawing=false;if(!revealed)check()});
+  sc.addEventListener('pointercancel',function(){drawing=false});
+  window.addEventListener('resize',function(){if(cur===5&&!revealed)prepScratch()});
+
+  /* Konfetti */
+  function confetti(){
+    if(reduce)return;
+    var c=$('conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+    var P=[],cols=['#ffd23f','#ff5d8f','#3ee0a8','#5aa9ff','#fff'];
+    for(var i=0;i<140;i++)P.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,s:5+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%5]});
+    var t0=performance.now();
+    (function f(t){
+      x.clearRect(0,0,c.width,c.height);
+      P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+      if(t-t0<3500)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height);
+    })(t0);
+  }
+
+  $('again').addEventListener('click',function(){
+    ['a1','a4'].forEach(function(i){$(i).value=''});['f1','f2','f3','f4','f5'].forEach(function(i){$(i).textContent=''});
+    round=0;$('m3').textContent='Die Felder leuchten nacheinander auf. Tipp sie danach in genau der Reihenfolge an. 3 Runden.';$('b3').disabled=false;g3.classList.add('off');
+    show(0);
+  });
+  window.__raetsel={show:show,reveal:reveal,prep:prepScratch};
+})();
+</script>
+</body>
+</html>
