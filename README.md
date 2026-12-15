@@ -3,7 +3,7 @@
 E-Commerce-Student (7. Semester, Hochschule Ruhr West) und Tutor für generative KI an der HRW.
 Ich baue Lernmaterialien und kleine Tools mit KI.
 
-Die Projekte hier sind zusammen mit KI entstanden (Vibe-Coding). Bei jedem Projekt steht, was meine Entscheidungen waren und was die KI umgesetzt hat.
+Die Projekte hier sind zusammen mit KI entstanden (Vibe-Coding). Bei jedem Projekt steht, warum ich es gebaut habe, was meine Entscheidungen waren und was die KI umgesetzt hat.
 
 ## Projekte
 

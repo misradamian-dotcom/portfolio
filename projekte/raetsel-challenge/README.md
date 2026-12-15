@@ -4,9 +4,19 @@ Ein kleines Browser-Spiel: Vier Stufen (Zahlenfolge, Fangfrage, Merkspiel, Wortr
 
 **Live ansehen:** https://misradamian-dotcom.github.io/portfolio/projekte/raetsel-challenge/
 
+## Warum ich es gebaut habe
+
+Ich wollte meiner kleinen Schwester etwas schenken, aber nicht einfach nur einen Gutschein schicken. Ein Gutschein als Datei ist schnell vergessen. Mit einem kleinen Quiz davor wird daraus ein Moment: Sie muss etwas tun, kann sich freuen, wenn es klappt, und am Ende wartet die Belohnung. Deshalb habe ich den Gutschein hinter ein Rätsel-Spiel gepackt.
+
+Das Original war für sie gemacht. Diese Version ist die neutrale Fassung, der Gutschein am Ende ist ein Platzhalter.
+
+## Was es kann
+
 - Eine einzige HTML-Datei, kein Server, keine Bibliotheken
 - Das Merkspiel erzeugt in jeder Runde eine neue Reihenfolge
 - Rubbelfläche per Canvas, funktioniert mit Maus und Finger
 - Bedienbar per Tastatur, Animationen schalten sich bei "weniger Bewegung" ab
 
-**Entstehung:** Die Idee ist ein Rätsel als Geschenkverpackung. Ich habe sie mit Claude umgesetzt (Vibe-Coding). Von mir kommen Idee, Ablauf, Auswahl der Rätsel und das Testen, den Code hat die KI geschrieben. Diese Version ist die neutrale Fassung, die Originalfassung war ein persönliches Geschenk.
+## Entstehung
+
+Von mir kommen Idee, Ablauf, Auswahl der Rätsel und das Testen. Den Code habe ich mit Claude umgesetzt (Vibe-Coding).

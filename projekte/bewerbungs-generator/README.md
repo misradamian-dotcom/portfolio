@@ -2,6 +2,10 @@
 
 Ein kleines Python-Tool, das aus einem Profil und einer Stellenbeschreibung passende Bewerbungsunterlagen erzeugt: Lebenslauf (PDF), Anschreiben (PDF) und einen Mailtext.
 
+## Warum ich es gebaut habe
+
+Ich suche ein Praxissemester und schreibe deshalb viele Bewerbungen. Jede soll zur Stelle passen, aber ich wollte nicht jedes Mal Lebenslauf und Anschreiben von Hand umbauen. Gleichzeitig soll keine Bewerbung nach Massenversand klingen. Das Tool nimmt mir die Fleißarbeit ab, die Entscheidung und die Prüfung vor dem Senden bleiben bei mir.
+
 ## Die Idee
 
 Jede Bewerbung braucht dieselben Bausteine, aber in anderer Gewichtung. Statt jedes Mal alles von Hand umzubauen, trennt das Tool Inhalt und Layout:

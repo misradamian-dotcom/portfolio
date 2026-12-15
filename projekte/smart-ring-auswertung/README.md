@@ -4,6 +4,10 @@ Auswertung aus meiner eigenen Smart-Ring-App. Sie zeigt, wie aus Rohdaten (Puls,
 
 **Live ansehen:** https://misradamian-dotcom.github.io/portfolio/projekte/smart-ring-auswertung/
 
+## Warum ich es gebaut habe
+
+Die App des Herstellers fand ich unübersichtlich und schlecht gestaltet, und der Ring kann mehr, als sie zeigt. Ich wollte alles, was der Ring misst, lesbar sehen, daraus Workouts erkennen und Kalorien schätzen und ein Tagesbudget bekommen. Die Daten sollten dabei auf meinem Handy bleiben und nicht in einer fremden Cloud landen.
+
 ## Was drin ist
 - Workout-Erkennung nach Regeln: Puls mindestens 10 Minuten über Ruhepuls + 30, Sportart aus Schrittfrequenz und Bewegungsmuster (Gehen, Laufen, Radfahren, Krafttraining)
 - Kalorien aus der Herzrate nach Keytel, bei Krafttraining mit Abschlag
