@@ -1,0 +1,39 @@
+{
+  "name": "Max Mustermann",
+  "adresse": "Musterstraße 1, 12345 Musterstadt",
+  "telefon": "0123 4567890",
+  "email": "max.mustermann@example.com",
+  "status": "Student im 6. Semester, Studiengang E-Commerce",
+  "sprachen": ["Deutsch (Muttersprache)", "Englisch (gut)"],
+  "kenntnisse": [
+    {"text": "Prompting und Arbeit mit KI-Assistenten", "tags": ["ki", "prompting", "llm"]},
+    {"text": "Excel und einfache Datenauswertung", "tags": ["excel", "daten", "analyse"]},
+    {"text": "Workflows mit Make und n8n (Grundlagen)", "tags": ["automatisierung", "workflow", "make", "n8n"]},
+    {"text": "HTML und JavaScript (Grundlagen)", "tags": ["web", "html", "javascript"]}
+  ],
+  "stationen": [
+    {
+      "titel": "Tutor für generative KI",
+      "ort": "Hochschule Beispielstadt",
+      "zeitraum": "seit 03/2025",
+      "punkte": [
+        {"text": "Erkläre Studierenden, wie Sprachmodelle funktionieren und wie man sie sinnvoll nutzt", "tags": ["ki", "llm", "lehre", "kommunikation"]},
+        {"text": "Baue interaktive Lerntools für Studierende (zum Beispiel ein Selbsteinschätzungs-Quiz)", "tags": ["web", "javascript", "tools", "ki"]},
+        {"text": "Strukturiere Kursräume und Quizdateien in Moodle", "tags": ["moodle", "prozesse", "struktur"]}
+      ]
+    },
+    {
+      "titel": "Kundenservice",
+      "ort": "Beispiel Service GmbH",
+      "zeitraum": "2020 bis 2022",
+      "punkte": [
+        {"text": "Bearbeitung von Kundenanfragen per Telefon und E-Mail", "tags": ["kunden", "kommunikation"]},
+        {"text": "Sicherer Umgang mit Ticketsystemen und festen Abläufen", "tags": ["prozesse", "tickets", "struktur"]}
+      ]
+    }
+  ],
+  "bildung": [
+    {"text": "B.Sc. E-Commerce, Hochschule Beispielstadt (seit 2023)"},
+    {"text": "Fachhochschulreife, Abendgymnasium Musterstadt (2020 bis 2023)"}
+  ]
+}

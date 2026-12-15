@@ -1,0 +1,13 @@
+{
+  "firma": "Beispiel GmbH",
+  "ansprechpartner": "Frau Erika Beispiel",
+  "adresse": "Beispielweg 5, 40000 Beispielstadt",
+  "stelle": "Praktikum Prozessautomatisierung und KI",
+  "start": "1. April 2027",
+  "dauer": "etwa sechs Monate",
+  "schlagworte": ["automatisierung", "ki", "prozesse", "workflow", "n8n", "excel"],
+  "profil_satz": "Mit Praxis in KI-Tools und Prozessen, auf der Suche nach einem Praxissemester in der Prozessautomatisierung.",
+  "einstieg": "mit großem Interesse habe ich Ihre Ausschreibung für ein Praktikum in der Prozessautomatisierung gelesen. Ich suche ab dem {start} für {dauer} ein Praxissemester und möchte lernen, wie sich wiederkehrende Abläufe mit KI und Workflows verbessern lassen.",
+  "motivation": "Ich möchte bei Ihnen erleben, wie Automatisierung in einem echten Unternehmen entsteht, von der Analyse bis zum laufenden Workflow.",
+  "schluss": "Über ein Gespräch freue ich mich. Meine Unterlagen finden Sie im Anhang."
+}
